@@ -9,8 +9,8 @@ export default function ZenHeader() {
   const [isOpen, setIsOpen] = useState(false);
 
   const menuItems = [
-    { label: "Servicios", href: "/#servicios" },
     { label: "Proyectos", href: "/#proyectos" },
+    { label: "Servicios", href: "/#servicios" },
     { label: "Sobre Mí", href: "/#sobre-mi" },
   ];
 

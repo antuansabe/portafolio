@@ -11,7 +11,7 @@ interface ProjectCardProps {
   metrics: string[];
   url: string;
   isPrivate?: boolean;
-  type: "ocr" | "voice" | "image" | "mobile" | "api";
+  type: "ocr" | "voice" | "image" | "mobile" | "api" | "aid";
 }
 
 export default function ProjectCard({
@@ -30,7 +30,7 @@ export default function ProjectCard({
         return (
           <div className="w-full h-full bg-pastel-sage/20 flex flex-col justify-center items-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
             {/* OCR Laser Scanner Grid */}
-            <div className="absolute inset-x-8 top-1/2 h-[2px] bg-pastel-sage-dark shadow-[0_0_8px_rgba(163,198,168,0.4)] z-10 animate-[bounce_3.5s_infinite]" />
+            <div className="absolute inset-x-8 top-1/2 h-[2px] bg-pastel-sage-dark shadow-[0_0_8px_rgba(163,198,168,0.4)] z-10 motion-safe:animate-[bounce_3.5s_infinite]" />
             <div className="w-32 h-36 border border-border-zen bg-white/90 p-4 flex flex-col gap-2.5 relative rounded-2xl shadow-sm">
               <div className="w-1/2 h-2 bg-pastel-sage/50 rounded" />
               <div className="w-full h-2 bg-neutral-200 rounded" />
@@ -66,6 +66,19 @@ export default function ProjectCard({
             </div>
           </div>
         );
+      case "aid":
+        return (
+          <div aria-hidden="true" className="h-full bg-[#e6f6ef] grid place-items-center">
+            <svg viewBox="0 0 180 150" width="168" fill="none">
+              <g transform="rotate(-10 90 72)">
+                <rect x="60" y="20" width="60" height="54" rx="13" stroke="#125651" strokeWidth="10" />
+                <rect x="26" y="46" width="136" height="90" rx="16" fill="#064c49" />
+                <rect x="19" y="39" width="136" height="90" rx="16" fill="#008d7b" />
+                <path d="M78 56h18v19h19v18H96v19H78V93H59V75h19Z" fill="#fff" />
+              </g>
+            </svg>
+          </div>
+        );
       case "image":
         return (
           <div className="w-full h-full bg-pastel-coral/15 flex flex-col justify-center items-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
@@ -79,7 +92,7 @@ export default function ProjectCard({
             <div className="w-28 h-28 border border-dashed border-pastel-coral flex items-center justify-center p-3 rounded-2xl z-10 bg-white/90 shadow-sm relative">
               <div className="absolute inset-0 bg-gradient-to-tr from-pastel-coral/10 to-transparent rounded-2xl animate-pulse" />
               <span className="font-serif italic text-[10px] text-neutral-500 text-center leading-normal">
-                Generador de Arte Inteligente
+                Estudio de paisaje
               </span>
             </div>
           </div>
@@ -171,12 +184,12 @@ export default function ProjectCard({
 
           {/* Metrics */}
           <div className="space-y-2 mb-5">
-            <span className="text-[9px] font-mono uppercase tracking-widest text-neutral-400 block font-bold">
-              Resultados Logrados:
+            <span className="text-xs text-neutral-600 block font-bold">
+              Qué puedes probar
             </span>
             <div className="flex flex-col gap-1.5">
               {metrics.map((metric, i) => (
-                <div key={i} className="flex items-center gap-2 text-xs font-serif italic text-foreground-zen/80">
+                <div key={i} className="flex items-center gap-2 text-sm text-foreground-zen/90">
                   <CheckCircle2 size={13} className="text-pastel-sage-dark shrink-0" />
                   <span>{metric}</span>
                 </div>
@@ -195,9 +208,9 @@ export default function ProjectCard({
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-widest bg-pastel-sage/50 text-foreground-zen border border-pastel-sage/20 py-3 rounded-2xl hover:bg-pastel-sage hover:border-transparent transition-all duration-300 font-bold"
+              className="w-full flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-widest bg-neutral-800 text-white border border-pastel-sage/20 py-3 rounded-2xl hover:bg-neutral-700 hover:border-transparent transition-all duration-300 font-bold"
             >
-              <span>Ver Aplicación</span>
+              <span>Abrir proyecto</span>
               <ExternalLink size={12} />
             </a>
           )}

@@ -55,49 +55,49 @@ export default function Home() {
 
   const projects = [
     {
+      title: "Voz Amiga",
+      description: "Una compañera de voz para personas mayores. Explora una charla de ejemplo y el resumen que recibe la familia.",
+      stack: ["React", "WebRTC", "ElevenLabs", "Supabase", "Flask"],
+      metrics: ["Conversación de ejemplo sin micrófono", "Llamada opcional con permiso de voz"],
+      url: "https://vozamiga-frontend.vercel.app",
+      isPrivate: false,
+      type: "voice" as const,
+    },
+    {
       title: "TicketScan.AI",
-      description: "Extractor inteligente de datos estructurados a partir de tickets y facturas físicas utilizando OCR de alta precisión alimentado por Azure AI y GPT-4. Automatiza la contabilidad reduciendo drásticamente la entrada manual de información.",
-      stack: ["Azure AI", "OpenAI GPT-4", "React", "Flask", "Python"],
-      metrics: ["Velocidad: 5-10s vs 15-20m manual", "Tasa de error: < 1% garantizada"],
+      description: "De una foto de compra a un reporte de gastos. Prueba el ticket de ejemplo, añade otro gasto y compara categorías.",
+      stack: ["Tesseract.js", "React", "WebAssembly", "Flask"],
+      metrics: ["Ejemplo y captura manual", "Excel generado en el navegador"],
       url: "https://ticketscan-ai.vercel.app",
-      isPrivate: true,
+      isPrivate: false,
       type: "ocr" as const,
     },
     {
       title: "VoiceNotes.AI",
-      description: "Aplicación web de transcripción de voz a texto en tiempo real con alta fidelidad y corrección de estilo automática utilizando Azure Speech Services. Diseñado para reuniones, dictado profesional y generación de notas automatizadas.",
-      stack: ["Azure Speech", "OpenAI GPT-4", "React", "Flask", "Python"],
-      metrics: ["Latencia: < 2 segundos", "Precisión de transcripción: 98%+"],
+      description: "Convierte una reunión en notas de trabajo. Abre el ejemplo para revisar la transcripción y editar un borrador de correo.",
+      stack: ["Azure Speech", "OpenAI", "React", "Flask"],
+      metrics: ["Resumen y transcripción de ejemplo", "Edición y exportación a PDF"],
       url: "https://ia-voicess.vercel.app",
       isPrivate: false,
       type: "voice" as const,
     },
     {
       title: "ImageGen.AI",
-      description: "Generador de imágenes artísticas y fotorrealistas optimizado en costes mediante el uso inteligente de Azure OpenAI DALL-E 3. Permite a diseñadores y creadores de contenido formular prompts estructurados de alto impacto visual.",
-      stack: ["Azure OpenAI DALL-E 3", "React", "Flask", "Python"],
-      metrics: ["Generación: < 5 segundos", "Arquitectura optimizada en costes"],
+      description: "Diseña un paisaje en tu navegador. Elige la paleta, cambia la composición y descarga una ilustración o guarda una descripción para IA.",
+      stack: ["Canvas", "React", "JavaScript"],
+      metrics: ["Ilustración generada localmente", "Descarga PNG en tres formatos"],
       url: "https://image-gen-ai-seven.vercel.app",
       isPrivate: false,
       type: "image" as const,
     },
     {
-      title: "Ritmia (iOS)",
-      description: "Aplicación móvil y agente de inteligencia artificial nativo para iOS diseñado para el monitoreo y análisis en tiempo real de patrones cardíacos. Detecta anomalías y arritmias con alta fiabilidad directamente en el dispositivo.",
-      stack: ["Swift", "CoreML", "Flask", "Python"],
-      metrics: ["Latencia de análisis: 0.05 segundos", "Precisión diagnóstica: 99.2%"],
-      url: "https://github.com/antuansabe",
-      isPrivate: true,
-      type: "mobile" as const,
-    },
-    {
-      title: "NoHate-LATAM",
-      description: "API de detección de discurso de odio entrenada específicamente para regionalismos, jergas y contextos culturales de América Latina. Publicado en la comunidad HuggingFace para democratizar la moderación en español.",
-      stack: ["PyTorch", "Transformers", "FastAPI", "Docker"],
-      metrics: ["Volumen: 15K+ consultas/mes", "Métrica F1-Score: 0.94"],
-      url: "https://huggingface.co",
+      title: "Primeros Auxilios",
+      description: "Explora una guía sobre el botiquín familiar. Lee un ejemplo, escucha el texto en un navegador compatible y consulta la fuente original.",
+      stack: ["React", "Web Speech API", "Flask"],
+      metrics: ["Guía educativa con ejemplos", "Referencias de MedlinePlus"],
+      url: "https://primeros-auxilios-eight.vercel.app",
       isPrivate: false,
-      type: "api" as const,
+      type: "aid" as const,
     },
   ];
 
@@ -107,10 +107,10 @@ export default function Home() {
       <ZenHeader />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-16 md:py-24 space-y-24 sm:space-y-32">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-16 md:py-14 space-y-16 sm:space-y-20">
         
         {/* HERO SECTION */}
-        <section className="relative min-h-[50vh] sm:min-h-[60vh] flex flex-col justify-center pb-6 overflow-hidden px-2 sm:px-0">
+        <section className="relative min-h-[50vh] sm:min-h-[42vh] flex flex-col justify-center pb-6 overflow-hidden px-2 sm:px-0">
           {/* Subtle Pastel Blobs Background */}
           <ParticleBackground />
 
@@ -123,7 +123,7 @@ export default function Home() {
               className="inline-flex items-center gap-2.5 px-4 py-1.5 bg-pastel-sage/30 border border-pastel-sage/40 text-neutral-800 font-mono text-[10px] sm:text-xs uppercase tracking-widest rounded-full"
             >
               <span className="w-2 h-2 bg-pastel-sage-dark rounded-full animate-pulse" />
-              Software & Inteligencia Artificial
+              Antonio Fernández Dromundo
             </motion.div>
 
             {/* Zen Geometric Headline (Fluid Responsive Scaling) */}
@@ -132,10 +132,9 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1 }}
             >
-              <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-neutral-800 tracking-tight leading-[1.1] sm:leading-[1.05]">
-                Construyo productos <br className="hidden sm:inline" />
-                <span className="italic text-pastel-sage-dark font-normal">digitales con IA</span>
-              </h2>
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-semibold text-neutral-800 tracking-tight leading-[1.06]">
+                Ingeniería de IA para voz y documentos
+              </h1>
             </motion.div>
 
             {/* Subheadline and Description */}
@@ -150,9 +149,7 @@ export default function Home() {
                   Senior AI Engineer · Full-Stack Developer · LATAM
                 </p>
                 <p className="text-foreground-zen/80 text-sm sm:text-base leading-relaxed max-w-2xl font-serif">
-                  No desarrollo sitios web estáticos o genéricos; diseño sistemas interactivos con capacidades cognitivas. 
-                  Traduzco de forma práctica modelos de Inteligencia Artificial de vanguardia en productos digitales elegantes, rápidos y 
-                  con una arquitectura técnica impecable.
+                  Diseño y desarrollo aplicaciones de IA de principio a fin. Aquí puedes probar cómo convierto conversaciones y documentos en información útil, desde la interfaz hasta la API.
                 </p>
               </motion.div>
 
@@ -167,7 +164,7 @@ export default function Home() {
                   href="#proyectos"
                   className="bg-neutral-800 hover:bg-neutral-900 text-white font-bold py-4 px-6 rounded-full text-center transition-all duration-300 flex items-center justify-center gap-2 group shadow-sm hover:shadow-md min-h-[48px]"
                 >
-                  Ver Mi Trabajo
+                  Probar proyectos
                   <ArrowDown size={14} className="group-hover:translate-y-1 transition-transform" />
                 </Link>
                 <Link
@@ -179,6 +176,40 @@ export default function Home() {
                 </Link>
               </motion.div>
             </div>
+          </div>
+        </section>
+
+        {/* PROJECTS SECTION */}
+        <section id="proyectos" className="space-y-8 sm:space-y-12 scroll-mt-24">
+          {/* Section Header */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-border-zen pb-6">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-pastel-blue/35 border border-pastel-blue/40 text-neutral-700 font-mono text-[9px] sm:text-[10px] uppercase tracking-widest rounded-full">
+                Aplicaciones
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-black text-neutral-800 tracking-tight">
+                Proyectos interactivos
+              </h2>
+            </div>
+            <p className="font-serif italic text-xs sm:text-sm text-neutral-500 max-w-sm font-light leading-relaxed">
+              Prueba los cinco proyectos sin crear una cuenta. Puedes empezar con el ticket de ejemplo y descargar tu primer reporte de gastos.
+            </p>
+          </div>
+
+          {/* Projects Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 [&>*:last-child:nth-child(odd)]:md:col-span-2">
+            {projects.map((project, index) => (
+              <ProjectCard
+                key={index}
+                title={project.title}
+                description={project.description}
+                stack={project.stack}
+                metrics={project.metrics}
+                url={project.url}
+                isPrivate={project.isPrivate}
+                type={project.type}
+              />
+            ))}
           </div>
         </section>
 
@@ -214,40 +245,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PROJECTS SECTION */}
-        <section id="proyectos" className="space-y-8 sm:space-y-12 scroll-mt-24">
-          {/* Section Header */}
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-border-zen pb-6">
-            <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-pastel-blue/35 border border-pastel-blue/40 text-neutral-700 font-mono text-[9px] sm:text-[10px] uppercase tracking-widest rounded-full">
-                Aplicaciones
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-black text-neutral-800 tracking-tight">
-                Proyectos Destacados
-              </h2>
-            </div>
-            <p className="font-serif italic text-xs sm:text-sm text-neutral-500 max-w-sm font-light leading-relaxed">
-              Una bitácora de productos diseñados, optimizados y desplegados con tecnología punta de IA y Web.
-            </p>
-          </div>
-
-          {/* Projects Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {projects.map((project, index) => (
-              <ProjectCard
-                key={index}
-                title={project.title}
-                description={project.description}
-                stack={project.stack}
-                metrics={project.metrics}
-                url={project.url}
-                isPrivate={project.isPrivate}
-                type={project.type}
-              />
-            ))}
-          </div>
-        </section>
-
         {/* ABOUT ME SECTION */}
         <section id="sobre-mi" className="space-y-8 sm:space-y-12 scroll-mt-24">
           {/* Section Header */}
@@ -261,7 +258,7 @@ export default function Home() {
               </h2>
             </div>
             <div className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-neutral-400">
-              Perfil Verificado · Antonio Fernandez
+              Antonio Fernández Dromundo
             </div>
           </div>
 
@@ -276,7 +273,7 @@ export default function Home() {
 
               <div className="font-serif text-foreground-zen/80 space-y-4 text-sm sm:text-base leading-relaxed">
                 <p>
-                  Hola, soy <strong>Antonio Fernandez</strong>, aunque en el ecosistema digital me conocen como <strong>Antonn</strong>. 
+                  Hola, soy <strong>Antonio Fernández</strong>, aunque en el ecosistema digital me conocen como <strong>Antonn</strong>. 
                   Me especializo en diseñar e implementar la arquitectura técnica donde el software de alta complejidad y los modelos de 
                   Inteligencia Artificial de última generación se integran para resolver necesidades reales del negocio.
                 </p>
@@ -357,7 +354,7 @@ export default function Home() {
       <footer className="w-full bg-bg-surface-zen border-t border-border-zen py-10 mt-20">
         <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 font-mono text-[10px] sm:text-xs uppercase tracking-wider text-neutral-400 text-center md:text-left">
           <div>
-            © {new Date().getFullYear()} Antonio Fernandez · Todos los derechos reservados.
+            © {new Date().getFullYear()} Antonio Fernández · Todos los derechos reservados.
           </div>
           
           <div className="flex flex-wrap justify-center gap-6">

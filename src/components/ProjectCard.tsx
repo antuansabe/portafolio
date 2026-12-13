@@ -11,7 +11,7 @@ interface ProjectCardProps {
   metrics: string[];
   url: string;
   isPrivate?: boolean;
-  type: "ocr" | "voice" | "image" | "mobile" | "api";
+  type: "ocr" | "voice" | "image" | "mobile" | "api" | "aid";
 }
 
 export default function ProjectCard({
@@ -66,6 +66,19 @@ export default function ProjectCard({
             </div>
           </div>
         );
+      case "aid":
+        return (
+          <div aria-hidden="true" className="h-full bg-[#e6f6ef] grid place-items-center">
+            <svg viewBox="0 0 180 150" width="168" fill="none">
+              <g transform="rotate(-10 90 72)">
+                <rect x="60" y="20" width="60" height="54" rx="13" stroke="#125651" strokeWidth="10" />
+                <rect x="26" y="46" width="136" height="90" rx="16" fill="#064c49" />
+                <rect x="19" y="39" width="136" height="90" rx="16" fill="#008d7b" />
+                <path d="M78 56h18v19h19v18H96v19H78V93H59V75h19Z" fill="#fff" />
+              </g>
+            </svg>
+          </div>
+        );
       case "image":
         return (
           <div className="w-full h-full bg-pastel-coral/15 flex flex-col justify-center items-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
@@ -79,7 +92,7 @@ export default function ProjectCard({
             <div className="w-28 h-28 border border-dashed border-pastel-coral flex items-center justify-center p-3 rounded-2xl z-10 bg-white/90 shadow-sm relative">
               <div className="absolute inset-0 bg-gradient-to-tr from-pastel-coral/10 to-transparent rounded-2xl animate-pulse" />
               <span className="font-serif italic text-[10px] text-neutral-500 text-center leading-normal">
-                Generador de Arte Inteligente
+                Estudio de paisaje
               </span>
             </div>
           </div>

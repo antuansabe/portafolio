@@ -66,7 +66,7 @@ export default function Home() {
     {
       title: "TicketScan.AI",
       description: "De una foto de compra a un reporte de gastos. Prueba el ticket de ejemplo, añade otro gasto y compara categorías.",
-      stack: ["Azure AI", "React", "Flask", "Python"],
+      stack: ["Tesseract.js", "React", "WebAssembly", "Flask"],
       metrics: ["Ejemplo y captura manual", "Excel generado en el navegador"],
       url: "https://ticketscan-ai.vercel.app",
       isPrivate: false,
@@ -83,12 +83,21 @@ export default function Home() {
     },
     {
       title: "ImageGen.AI",
-      description: "Prepara un encargo visual para un modelo de imágenes. Ajusta el estilo y el formato antes de generar.",
-      stack: ["Azure OpenAI", "React", "Flask"],
-      metrics: ["Biblioteca de instrucciones", "Preparación de formatos para redes"],
+      description: "Diseña un paisaje en tu navegador. Elige la paleta, cambia la composición y descarga una ilustración o guarda una descripción para IA.",
+      stack: ["Canvas", "React", "JavaScript"],
+      metrics: ["Ilustración generada localmente", "Descarga PNG en tres formatos"],
       url: "https://image-gen-ai-seven.vercel.app",
       isPrivate: false,
       type: "image" as const,
+    },
+    {
+      title: "Primeros Auxilios",
+      description: "Explora una guía sobre el botiquín familiar. Lee un ejemplo, escucha el texto en un navegador compatible y consulta la fuente original.",
+      stack: ["React", "Web Speech API", "Flask"],
+      metrics: ["Guía educativa con ejemplos", "Referencias de MedlinePlus"],
+      url: "https://primeros-auxilios-eight.vercel.app",
+      isPrivate: false,
+      type: "aid" as const,
     },
   ];
 
@@ -183,12 +192,12 @@ export default function Home() {
               </h2>
             </div>
             <p className="font-serif italic text-xs sm:text-sm text-neutral-500 max-w-sm font-light leading-relaxed">
-              Empieza con los ejemplos de Voz Amiga, TicketScan o VoiceNotes. Puedes explorarlos sin cuenta y sin compartir archivos.
+              Prueba los cinco proyectos sin crear una cuenta. Puedes empezar con el ticket de ejemplo y descargar tu primer reporte de gastos.
             </p>
           </div>
 
           {/* Projects Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 [&>*:last-child:nth-child(odd)]:md:col-span-2">
             {projects.map((project, index) => (
               <ProjectCard
                 key={index}
